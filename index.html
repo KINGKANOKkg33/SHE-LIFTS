@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fit & Strong Guide — คู่มือสร้างกล้ามเนื้อ ผู้หญิง & ผู้ชาย</title>
+<meta name="description" content="คู่มือออกกำลังกายและโภชนาการ เฉพาะเป้าหมาย — ผู้หญิง (หน้าท้อง แขน ขา ก้น) และผู้ชาย (สร้างกล้ามเนื้อ แข็งแกร่ง) พร้อมตารางคำนวณโปรตีน BMR TDEE">
+<meta property="og:title" content="Fit & Strong Guide">
+<meta property="og:description" content="คู่มือสร้างกล้ามเนื้อ ฟรี! พร้อมคำนวณโปรตีน BMR TDEE">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=Kanit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink:   #D4537E;
+    --pink-bg: #FDF0F5;
+    --pink-text: #7A1A3E;
+    --blue:   #2B7BE5;
+    --blue-bg: #EEF5FF;
+    --blue-text: #103A80;
+    --green:  #1E9D6B;
+    --green-bg: #E8F8F2;
+    --green-text: #0A5038;
+    --purple: #6C4FC3;
+    --purple-bg: #F0ECFD;
+    --purple-text: #2E1A7A;
+    --amber:  #D97A1A;
+    --amber-bg: #FEF4E5;
+    --amber-text: #7A3D00;
+    --gray:   #6B6B6B;
+    --gray-bg: #F5F5F5;
+    --bg: #FAFAF8;
+    --card: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+    --text:   #1A1A1A;
+    --muted:  #6B6B6B;
+    --light:  #9B9B9B;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #fff;
+    padding: 4rem 1.5rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,79,195,0.35) 0%, transparent 70%);
+    top: -150px; left: 50%; transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: .75rem;
+    letter-spacing: -.01em;
+  }
+  .hero h1 span { color: #B69FFF; }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px;
+    margin: 0 auto 2rem;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+  }
+  .hbadge {
+    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .hbadge-f { background: rgba(212,83,126,0.25); color: #FFB3CC; border: 1px solid rgba(212,83,126,0.4); }
+  .hbadge-m { background: rgba(43,123,229,0.25); color: #A3C8FF; border: 1px solid rgba(43,123,229,0.4); }
+  .hbadge-g { background: rgba(30,157,107,0.25); color: #7DDFB9; border: 1px solid rgba(30,157,107,0.4); }
+  .hero-scroll {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .hero-scroll::after { content: '↓'; }
+
+  /* ── NAV ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: .6rem 1rem;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .nav-inner {
+    display: flex;
+    gap: 4px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .nav-btn {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--purple-bg);
+    color: var(--purple-text);
+    border-color: rgba(108,79,195,0.3);
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  /* ── SECTION HEADER ── */
+  .sec {
+    padding: 3rem 0 0;
+  }
+  .sec-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+  }
+  .sec-label-f { color: var(--pink); }
+  .sec-label-m { color: var(--blue); }
+  .sec-label-g { color: var(--green); }
+  .sec-label-p { color: var(--purple); }
+  .sec h2 {
+    font-family: 'Kanit', sans-serif;
+    font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: .5rem;
+  }
+  .sec-desc {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    max-width: 560px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: .4rem;
+  }
+  .card-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── INFO GRID ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin: 1.25rem 0;
+  }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .875rem;
+    text-align: center;
+  }
+  .info-card .ic-lbl { font-size: 12px; color: var(--light); margin-bottom: 4px; }
+  .info-card .ic-val { font-size: 1.3rem; font-weight: 600; color: var(--text); }
+  .info-card .ic-unit { font-size: 12px; color: var(--muted); }
+
+  /* ── EXERCISE CARDS ── */
+  .ex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 1rem 0 1.5rem;
+  }
+  .ex-card {
+    border-radius: var(--radius-sm);
+    padding: .875rem;
+    border: 1px solid transparent;
+  }
+  .ex-card .ex-area {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .ex-card .ex-name { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .ex-card .ex-rep  { font-size: 12px; line-height: 1.5; }
+  .ex-f { background: var(--pink-bg); border-color: rgba(212,83,126,0.15); }
+  .ex-f .ex-area { color: var(--pink); }
+  .ex-f .ex-name { color: var(--pink-text); }
+  .ex-f .ex-rep  { color: #A0405C; }
+  .ex-m { background: var(--blue-bg); border-color: rgba(43,123,229,0.15); }
+  .ex-m .ex-area { color: var(--blue); }
+  .ex-m .ex-name { color: var(--blue-text); }
+  .ex-m .ex-rep  { color: #1A4E9A; }
+
+  /* ── CHECKLIST ── */
+  .checklist { margin: .75rem 0 1.25rem; }
+  .ci {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 6px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    transition: background .15s, opacity .2s;
+    user-select: none;
+  }
+  .ci:hover { background: var(--gray-bg); }
+  .ci.done { opacity: .55; }
+  .ci.done .ci-text { text-decoration: line-through; color: var(--light); }
+  .ci input[type=checkbox] { width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; cursor: pointer; accent-color: var(--purple); }
+  .ci .ci-text { font-size: 14px; color: var(--text); line-height: 1.6; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .badge-f { background: var(--pink-bg); color: var(--pink-text); }
+  .badge-m { background: var(--blue-bg); color: var(--blue-text); }
+  .badge-g { background: var(--green-bg); color: var(--green-text); }
+
+  /* ── TIP BOX ── */
+  .tip {
+    background: var(--purple-bg);
+    border-left: 3px solid var(--purple);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: .875rem 1rem;
+    font-size: 14px;
+    color: var(--purple-text);
+    margin: 1rem 0;
+    line-height: 1.65;
+  }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+  /* ── CALCULATOR ── */
+  .calc-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 1.25rem 0;
+  }
+  .gender-row { display: flex; gap: 8px; margin-bottom: 1.25rem; }
+  .gen-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--gray-bg);
+    cursor: pointer;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .gen-btn.active-f { background: var(--pink-bg); color: var(--pink-text); border-color: rgba(212,83,126,0.4); }
+  .gen-btn.active-m { background: var(--blue-bg); color: var(--blue-text); border-color: rgba(43,123,229,0.4); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .fg { display: flex; flex-direction: column; gap: 5px; }
+  .fg label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .fg input, .fg select {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s;
+    width: 100%;
+  }
+  .fg input:focus, .fg select:focus { border-color: var(--purple); }
+  .calc-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #6C4FC3, #4A90D9);
+    color: #fff;
+    border: none;
+    font-family: 'Kanit', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 10px;
+    letter-spacing: .02em;
+    transition: opacity .2s;
+  }
+  .calc-btn:hover { opacity: .88; }
+
+  /* ── RESULTS ── */
+  .results { display: none; margin-top: 1.5rem; }
+  .results.show { display: block; }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .res-card {
+    background: var(--gray-bg);
+    border-radius: var(--radius-sm);
+    padding: .875rem;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .res-card .rl { font-size: 12px; color: var(--light); margin-bottom: 4px; }
+  .res-card .rv { font-size: 1.5rem; font-weight: 600; }
+  .res-card .ru { font-size: 12px; color: var(--muted); }
+  .prot-bar-wrap { margin: 1rem 0; }
+  .pb-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .pb-label { font-size: 13px; color: var(--muted); min-width: 80px; }
+  .pb-track { flex: 1; height: 10px; background: var(--gray-bg); border-radius: 5px; overflow: hidden; }
+  .pb-fill { height: 100%; border-radius: 5px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+  .pb-num { font-size: 13px; font-weight: 600; color: var(--text); min-width: 55px; text-align: right; }
+
+  /* ── WEEKLY TABLE ── */
+  .week-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 1rem 0; }
+  .week-table th {
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    background: var(--gray-bg);
+  }
+  .week-table td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text); }
+  .week-table tr:last-child td { border-bottom: none; }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 10px;
+    margin-bottom: 3px;
+  }
+  .pill-f { background: var(--pink-bg); color: var(--pink-text); }
+  .pill-m { background: var(--blue-bg); color: var(--blue-text); }
+  .pill-g { background: var(--green-bg); color: var(--green-text); }
+  .pill-r { background: var(--gray-bg); color: var(--gray); }
+
+  /* ── FOOD GRID ── */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+    margin: .75rem 0 1.25rem;
+  }
+  .food-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .875rem;
+  }
+  .food-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .food-prot { font-size: 13px; font-weight: 600; color: var(--green); }
+  .food-cal  { font-size: 12px; color: var(--light); }
+
+  /* ── MASTER CHECKLIST PROGRESS ── */
+  .prog-wrap { margin: 1.25rem 0 .5rem; }
+  .prog-header { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .prog-track { height: 8px; background: var(--gray-bg); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--blue)); border-radius: 4px; transition: width .4s ease; }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 4rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    background: #0f0c29;
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  footer strong { color: rgba(255,255,255,0.85); }
+  footer a { color: #B69FFF; text-decoration: none; }
+
+  /* ── RESET BTN ── */
+  .reset-btn {
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--gray-bg);
+    color: var(--muted);
+    cursor: pointer;
+    margin-top: .75rem;
+    font-family: 'Sarabun', sans-serif;
+    display: block;
+    transition: background .2s;
+  }
+  .reset-btn:hover { background: #eaeaea; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 520px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .hero { padding: 3rem 1.25rem 4rem; }
+    .week-table th:first-child, .week-table td:first-child { width: 60px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-eyebrow">Free Fitness eBook · TH/EN</div>
+  <h1>Fit &amp; <span>Strong</span><br>Guide</h1>
+  <p class="hero-sub">คู่มือสร้างกล้ามเนื้อ เฉพาะเป้าหมาย — ผู้หญิงและผู้ชาย พร้อมตารางคำนวณโปรตีน BMR &amp; TDEE</p>
+  <div class="hero-badges">
+    <span class="hbadge hbadge-f">🌸 หน้าท้อง · แขน · ขา · ก้น</span>
+    <span class="hbadge hbadge-m">💙 กล้ามเนื้อ · แข็งแกร่ง</span>
+    <span class="hbadge hbadge-g">📊 คำนวณโปรตีน & TDEE ฟรี</span>
+  </div>
+  <div class="hero-scroll">เลื่อนลงเพื่ออ่าน</div>
+</section>
+
+<!-- ── STICKY NAV ── -->
+<nav class="sticky-nav" aria-label="สารบัญ">
+  <div class="nav-inner">
+    <button class="nav-btn" onclick="scrollToId('basics')">📘 พื้นฐาน</button>
+    <button class="nav-btn" onclick="scrollToId('women')">🌸 ผู้หญิง</button>
+    <button class="nav-btn" onclick="scrollToId('men')">💙 ผู้ชาย</button>
+    <button class="nav-btn" onclick="scrollToId('calc')">🧮 คำนวณ</button>
+    <button class="nav-btn" onclick="scrollToId('plan')">📅 ตาราง</button>
+    <button class="nav-btn" onclick="scrollToId('food')">🥗 อาหาร</button>
+    <button class="nav-btn" onclick="scrollToId('master')">✅ Checklist</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ── 01 BASICS ── -->
+<section class="sec" id="basics">
+  <div class="sec-label sec-label-g">01 — พื้นฐาน</div>
+  <h2>ทำความรู้จักโปรตีน &amp; TDEE</h2>
+  <p class="sec-desc">ก่อนเริ่มออกกำลังกาย เข้าใจเรื่องพลังงานและโปรตีนให้ชัด — เพราะนี่คือรากฐานของทุกเป้าหมาย</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="ic-lbl">โปรตีน 1 กรัม</div>
+      <div class="ic-val">4</div>
+      <div class="ic-unit">kcal</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-lbl">คนทั่วไป</div>
+      <div class="ic-val">0.8–1.0</div>
+      <div class="ic-unit">ก./กก./วัน</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-lbl">ออกกำลังกาย</div>
+      <div class="ic-val">1.2–2.0</div>
+      <div class="ic-unit">ก./กก./วัน</div>
+    </div>
+    <div class="info-card">
+      <div class="ic-lbl">นักเพาะกาย</div>
+      <div class="ic-val">1.5–2.2</div>
+      <div class="ic-unit">ก./กก./วัน</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    💡 <strong>สูตร TDEE = BMR × ค่ากิจกรรม</strong><br>
+    ลดน้ำหนัก = TDEE − 300–500 kcal &nbsp;|&nbsp; รักษาน้ำหนัก = TDEE &nbsp;|&nbsp; สร้างกล้ามเนื้อ = TDEE + 300–500 kcal
+  </div>
+
+  <div class="card">
+    <div class="card-title">BMR คืออะไร?</div>
+    <div class="card-body">อัตราการเผาผลาญพลังงานพื้นฐาน คือจำนวนแคลอรี่ที่ร่างกายต้องใช้เพื่อให้ระบบสำคัญทำงาน (หายใจ ไหลเวียนเลือด ทำงานสมอง) ขณะนอนพักเฉยๆ ขึ้นอยู่กับเพศ อายุ น้ำหนัก และส่วนสูง</div>
+  </div>
+  <div class="card">
+    <div class="card-title">ทำไม TDEE สำคัญกว่า BMR?</div>
+    <div class="card-body">TDEE รวม BMR + พลังงานจากกิจกรรมทั้งหมดในแต่ละวัน ตั้งแต่เดิน ทำงาน ไปจนถึงออกกำลังกาย จึงเป็นตัวเลขที่ใช้วางแผนการกินได้จริง</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── 02 WOMEN ── -->
+<section class="sec" id="women">
+  <div class="sec-label sec-label-f">02 — ผู้หญิง</div>
+  <h2>หน้าท้อง · แขนกระชับ<br>ขาเรียว · ก้นสวย</h2>
+  <p class="sec-desc">ผู้หญิงสร้างกล้ามเนื้อได้ดีด้วย Resistance Training ควบคู่โปรตีนเพียงพอ เน้นเปลี่ยนสัดส่วนร่างกาย ไม่ใช่แค่น้ำหนัก</p>
+
+  <h3 style="font-size:15px;font-weight:600;margin-bottom:.75rem;color:var(--pink-text)">ท่าออกกำลังกายเน้นเป้าหมาย</h3>
+  <div class="ex-grid">
+    <div class="ex-card ex-f"><div class="ex-area">หน้าท้อง</div><div class="ex-name">Plank</div><div class="ex-rep">30–60 วิ × 3 เซ็ต<br>เกร็ง core ตลอด</div></div>
+    <div class="ex-card ex-f"><div class="ex-area">หน้าท้อง</div><div class="ex-name">Bicycle Crunch</div><div class="ex-rep">15 ครั้ง × 3 เซ็ต<br>เน้น oblique ข้างลำตัว</div></div>
+    <div class="ex-card ex-f"><div class="ex-area">แขน</div><div class="ex-name">Tricep Dip</div><div class="ex-rep">12 ครั้ง × 3 เซ็ต<br>หลังตั้งตรง</div></div>
+    <div class="ex-card ex-f"><div class="ex-area">แขน</div><div class="ex-name">Lateral Raise</div><div class="ex-rep">12 ครั้ง × 3 เซ็ต<br>น้ำหนักเบา ฟอร์มดี</div></div>
+    <div class="ex-card ex-f"><div class="ex-area">ขา + ก้น</div><div class="ex-name">Sumo Squat</div><div class="ex-rep">15 ครั้ง × 4 เซ็ต<br>เท้าเปิด 45°</div></div>
+    <div class="ex-card ex-f"><div class="ex-area">ก้น</div><div class="ex-name">Hip Thrust</div><div class="ex-rep">12 ครั้ง × 4 เซ็ต<br>Glute squeeze ท้ายท่า</div></div>
+    <div class="ex-card ex-f"><div class="ex-area">ขา + ก้น</div><div class="ex-name">Romanian Deadlift</div><div class="ex-rep">12 ครั้ง × 3 เซ็ต<br>Hamstring + Glute</div></div>
+    <div class="ex-card ex-f"><div class="ex-area">ขา</div><div class="ex-name">Walking Lunge</div><div class="ex-rep">10 ก้าว × 3 เซ็ต<br>ทรงตัวให้ดี</div></div>
+  </div>
+
+  <div class="tip">
+    🌸 โปรตีนสำหรับผู้หญิงที่ออกกำลังกาย: <strong>1.4–1.8 ก./กก./วัน</strong><br>
+    แบ่ง 3–4 มื้อ ไม่เกิน 30–40 กรัม/มื้อ เพื่อการดูดซึมที่ดีที่สุด
+  </div>
+
+  <h3 style="font-size:15px;font-weight:600;margin:.75rem 0 .5rem;color:var(--pink-text)">✅ Checklist ผู้หญิง รายสัปดาห์</h3>
+  <div class="checklist" id="cl-w">
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">Resistance Training อย่างน้อย 3 วัน/สัปดาห์ <span class="badge badge-f">สำคัญมาก</span></span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">Hip Thrust หรือ Squat อย่างน้อย 2 วัน (เน้นก้น + ขา)</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">Plank วันละ 3 เซ็ต × 30 วินาที (หน้าท้อง)</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">กินโปรตีนครบตามเป้าหมายที่คำนวณแล้ว</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">ดื่มน้ำ 2–2.5 ลิตรต่อวัน</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">นอนหลับ 7–8 ชั่วโมง ช่วยฟื้นฟูกล้ามเนื้อ</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">หลีกเลี่ยงน้ำตาลเพิ่มและอาหารแปรรูป</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">ชั่งน้ำหนักและวัดรอบเอว 1 ครั้ง/สัปดาห์</span></label>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── 03 MEN ── -->
+<section class="sec" id="men">
+  <div class="sec-label sec-label-m">03 — ผู้ชาย</div>
+  <h2>สร้างกล้ามเนื้อ<br>เพิ่มความแข็งแกร่ง</h2>
+  <p class="sec-desc">Testosterone ทำให้ผู้ชายสร้างกล้ามเนื้อได้เร็วกว่า หลักการคือ Progressive Overload — เพิ่มน้ำหนักหรือ reps อย่างสม่ำเสมอ</p>
+
+  <h3 style="font-size:15px;font-weight:600;margin-bottom:.75rem;color:var(--blue-text)">ท่า Compound Movements หลัก</h3>
+  <div class="ex-grid">
+    <div class="ex-card ex-m"><div class="ex-area">อก + แขน</div><div class="ex-name">Bench Press</div><div class="ex-rep">5×5 (strength)<br>4×8–12 (hypertrophy)</div></div>
+    <div class="ex-card ex-m"><div class="ex-area">หลัง</div><div class="ex-name">Deadlift</div><div class="ex-rep">3×5 เน้นฟอร์ม<br>neutral spine</div></div>
+    <div class="ex-card ex-m"><div class="ex-area">ขา</div><div class="ex-name">Back Squat</div><div class="ex-rep">4×6–8<br>ราชาแห่งท่าออกกำลังกาย</div></div>
+    <div class="ex-card ex-m"><div class="ex-area">ไหล่</div><div class="ex-name">Overhead Press</div><div class="ex-rep">4×8<br>สร้างไหล่กว้าง</div></div>
+    <div class="ex-card ex-m"><div class="ex-area">หลัง + Bicep</div><div class="ex-name">Pull-up / Row</div><div class="ex-rep">4×8–10<br>Lat + Rhomboid</div></div>
+    <div class="ex-card ex-m"><div class="ex-area">แขน</div><div class="ex-name">Curl + Dip</div><div class="ex-rep">3×12 Superset<br>Bicep + Tricep</div></div>
+  </div>
+
+  <div class="tip">
+    💙 โปรตีนสำหรับผู้ชายที่สร้างกล้ามเนื้อ: <strong>1.6–2.2 ก./กก./วัน</strong><br>
+    Progressive Overload = เพิ่มน้ำหนัก 2.5–5% หรือเพิ่ม 1–2 reps ทุก 1–2 สัปดาห์
+  </div>
+
+  <h3 style="font-size:15px;font-weight:600;margin:.75rem 0 .5rem;color:var(--blue-text)">✅ Checklist ผู้ชาย รายสัปดาห์</h3>
+  <div class="checklist" id="cl-m">
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">ออกกำลังกาย 4–5 วัน/สัปดาห์ (Push-Pull-Legs หรือ Upper-Lower) <span class="badge badge-m">สำคัญมาก</span></span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">ทำ Compound Lifts อย่างน้อย 3 ท่า/session</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">เพิ่มน้ำหนักหรือ reps ทุก 1–2 สัปดาห์ (Progressive Overload)</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">กินโปรตีน 1.6–2.2 กรัม/กก./วัน</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">Calorie Surplus 200–400 kcal/วัน (เป้าสร้างกล้ามเนื้อ)</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">นอนหลับ 7–9 ชั่วโมง (Growth Hormone หลั่งตอนนอน)</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">ดื่มน้ำ 3–3.5 ลิตร/วัน</span></label>
+    <label class="ci" onclick="tog(this)"><input type="checkbox"><span class="ci-text">บันทึก Training Log ทุก session</span></label>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── 04 CALCULATOR ── -->
+<section class="sec" id="calc">
+  <div class="sec-label sec-label-p">04 — คำนวณ</div>
+  <h2>ตารางคำนวณโปรตีน<br>BMR &amp; TDEE</h2>
+  <p class="sec-desc">อ้างอิงสูตร Mifflin-St Jeor ที่ใช้กันในหลักการโภชนาการสมัยใหม่</p>
+
+  <div class="calc-wrap">
+    <div class="gender-row">
+      <button class="gen-btn active-f" id="btn-f" onclick="setG('f')">🌸 ผู้หญิง</button>
+      <button class="gen-btn" id="btn-m" onclick="setG('m')">💙 ผู้ชาย</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="fg"><label>น้ำหนัก (กก.)</label><input type="number" id="w" placeholder="เช่น 55" min="30" max="200"></div>
+      <div class="fg"><label>ส่วนสูง (ซม.)</label><input type="number" id="h" placeholder="เช่น 163" min="100" max="250"></div>
+    </div>
+    <div class="form-grid">
+      <div class="fg"><label>อายุ (ปี)</label><input type="number" id="a" placeholder="เช่น 28" min="15" max="100"></div>
+      <div class="fg">
+        <label>เป้าหมาย</label>
+        <select id="goal">
+          <option value="maintain">รักษาน้ำหนัก</option>
+          <option value="lose">ลดไขมัน / กระชับ</option>
+          <option value="gain">สร้างกล้ามเนื้อ</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg" style="margin-bottom:0">
+      <label>ระดับกิจกรรมประจำวัน</label>
+      <select id="act">
+        <option value="1.2">นั่งทำงาน ไม่ออกกำลังกาย</option>
+        <option value="1.375">ออกกำลังกายเบา 1–3 วัน/สัปดาห์</option>
+        <option value="1.55" selected>ออกกำลังกายปานกลาง 3–5 วัน/สัปดาห์</option>
+        <option value="1.725">ออกกำลังกายหนัก 6–7 วัน/สัปดาห์</option>
+        <option value="1.9">นักกีฬา / ใช้แรงงานหนักมาก</option>
+      </select>
+    </div>
+    <button class="calc-btn" onclick="calc()">คำนวณ BMR · TDEE · โปรตีน →</button>
+  </div>
+
+  <div class="results" id="results">
+    <div class="res-grid">
+      <div class="res-card"><div class="rl">BMR</div><div class="rv" id="r-bmr" style="color:var(--purple)">—</div><div class="ru">kcal/วัน</div></div>
+      <div class="res-card"><div class="rl">TDEE</div><div class="rv" id="r-tdee" style="color:var(--green)">—</div><div class="ru">kcal/วัน</div></div>
+      <div class="res-card"><div class="rl">เป้าหมายแคลอรี่</div><div class="rv" id="r-cal" style="color:var(--pink)">—</div><div class="ru">kcal/วัน</div></div>
+      <div class="res-card"><div class="rl">BMI</div><div class="rv" id="r-bmi" style="color:var(--blue)">—</div><div class="ru" id="r-bmi-lbl">กก./ม²</div></div>
+    </div>
+
+    <h3 style="font-size:15px;font-weight:600;margin-bottom:.75rem">ปริมาณโปรตีนที่แนะนำ</h3>
+    <div class="prot-bar-wrap" id="prot-bars"></div>
+
+    <div class="tip" id="r-tip"></div>
+
+    <h3 style="font-size:15px;font-weight:600;margin:1rem 0 .75rem">สัดส่วนสารอาหาร Macros</h3>
+    <div class="res-grid" id="macro-grid"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── 05 WEEKLY PLAN ── -->
+<section class="sec" id="plan">
+  <div class="sec-label sec-label-g">05 — ตาราง</div>
+  <h2>โปรแกรมออกกำลังกาย<br>4 สัปดาห์</h2>
+  <p class="sec-desc">สัปดาห์ 1–2: เรียนรู้ฟอร์ม น้ำหนักเบา | สัปดาห์ 3–4: เพิ่มน้ำหนัก 5–10% หรือเพิ่ม reps</p>
+
+  <table class="week-table">
+    <thead>
+      <tr><th>วัน</th><th>ผู้หญิง 🌸</th><th>ผู้ชาย 💙</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>จันทร์</strong></td><td><span class="pill pill-f">Lower Body</span><br>Squat, Hip Thrust, Lunge</td><td><span class="pill pill-m">Push</span><br>Bench, OHP, Dip</td></tr>
+      <tr><td><strong>อังคาร</strong></td><td><span class="pill pill-g">Cardio</span><br>วิ่ง / ว่ายน้ำ 30 นาที</td><td><span class="pill pill-m">Pull</span><br>Deadlift, Row, Curl</td></tr>
+      <tr><td><strong>พุธ</strong></td><td><span class="pill pill-f">Upper Body</span><br>Tricep Dip, Lateral Raise, Row</td><td><span class="pill pill-g">พัก / Cardio เบา</span></td></tr>
+      <tr><td><strong>พฤหัส</strong></td><td><span class="pill pill-f">Core + Abs</span><br>Plank, Bicycle Crunch, Leg Raise</td><td><span class="pill pill-m">Legs</span><br>Squat, RDL, Leg Press</td></tr>
+      <tr><td><strong>ศุกร์</strong></td><td><span class="pill pill-f">Full Body</span><br>Deadlift, Push-up, Hip Hinge</td><td><span class="pill pill-m">Push</span><br>Incline Bench, Shoulder, Tricep</td></tr>
+      <tr><td><strong>เสาร์</strong></td><td><span class="pill pill-g">Active Rest</span><br>โยคะ / เดิน / ยืดเส้น</td><td><span class="pill pill-m">Pull + Arms</span><br>Pull-up, Face Pull, Curl</td></tr>
+      <tr><td><strong>อาทิตย์</strong></td><td><span class="pill pill-r">พัก 🛌</span></td><td><span class="pill pill-r">พัก 🛌</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<hr class="divider">
+
+<!-- ── 06 FOOD ── -->
+<section class="sec" id="food">
+  <div class="sec-label sec-label-g">06 — อาหาร</div>
+  <h2>อาหารโปรตีนสูงแนะนำ</h2>
+  <p class="sec-desc">แหล่งโปรตีนคุณภาพสูง ไขมันต่ำ หาได้ง่ายในไทย</p>
+
+  <h3 style="font-size:14px;font-weight:600;color:var(--muted);margin-bottom:.5rem">จากสัตว์</h3>
+  <div class="food-grid">
+    <div class="food-card"><div class="food-name">อกไก่ (100 ก.)</div><div class="food-prot">31 ก. โปรตีน</div><div class="food-cal">165 kcal</div></div>
+    <div class="food-card"><div class="food-name">ปลาทูน่า (100 ก.)</div><div class="food-prot">29 ก. โปรตีน</div><div class="food-cal">132 kcal</div></div>
+    <div class="food-card"><div class="food-name">ไข่ไก่ (1 ฟอง)</div><div class="food-prot">6 ก. โปรตีน</div><div class="food-cal">72 kcal</div></div>
+    <div class="food-card"><div class="food-name">ปลาแซลมอน (100 ก.)</div><div class="food-prot">25 ก. โปรตีน</div><div class="food-cal">206 kcal</div></div>
+    <div class="food-card"><div class="food-name">กรีกโยเกิร์ต (100 ก.)</div><div class="food-prot">10 ก. โปรตีน</div><div class="food-cal">59 kcal</div></div>
+    <div class="food-card"><div class="food-name">กุ้ง (100 ก.)</div><div class="food-prot">24 ก. โปรตีน</div><div class="food-cal">99 kcal</div></div>
+  </div>
+
+  <h3 style="font-size:14px;font-weight:600;color:var(--muted);margin-bottom:.5rem">จากพืช</h3>
+  <div class="food-grid">
+    <div class="food-card"><div class="food-name">เต้าหู้แข็ง (100 ก.)</div><div class="food-prot">17 ก. โปรตีน</div><div class="food-cal">144 kcal</div></div>
+    <div class="food-card"><div class="food-name">ถั่วดำ (100 ก.)</div><div class="food-prot">21 ก. โปรตีน</div><div class="food-cal">341 kcal</div></div>
+    <div class="food-card"><div class="food-name">ถั่วแระ / Edamame (100 ก.)</div><div class="food-prot">11 ก. โปรตีน</div><div class="food-cal">122 kcal</div></div>
+    <div class="food-card"><div class="food-name">ควินัว (100 ก.)</div><div class="food-prot">4 ก. โปรตีน</div><div class="food-cal">120 kcal</div></div>
+    <div class="food-card"><div class="food-name">นมถั่วเหลือง (240 มล.)</div><div class="food-prot">7 ก. โปรตีน</div><div class="food-cal">80 kcal</div></div>
+    <div class="food-card"><div class="food-name">ถั่วอัลมอนด์ (28 ก.)</div><div class="food-prot">6 ก. โปรตีน</div><div class="food-cal">164 kcal</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ── 07 MASTER CHECKLIST ── -->
+<section class="sec" id="master">
+  <div class="sec-label sec-label-p">07 — Master Checklist</div>
+  <h2>ติดตามความก้าวหน้า<br>รายสัปดาห์</h2>
+  <p class="sec-desc">กดติ๊กทุกข้อที่ทำครบในสัปดาห์นี้ Progress bar จะอัปเดตอัตโนมัติ</p>
+
+  <div class="prog-wrap">
+    <div class="prog-header">
+      <span id="prog-lbl">ความก้าวหน้า</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <h3 style="font-size:14px;font-weight:600;color:var(--muted);margin:1rem 0 .5rem">🍽️ โภชนาการ</h3>
+  <div class="checklist master">
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">กินโปรตีนครบตามเป้าทุกวัน (ใช้ค่าจากส่วนที่ 04)</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">แบ่งโปรตีน 3–4 มื้อ ไม่เกิน 35–40 ก./มื้อ</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">กินคาร์บเชิงซ้อน (ข้าวกล้อง ข้าวโอ๊ต มันหวาน ขนมปังโฮลวีท)</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">ดื่มน้ำเพียงพอ (น้ำหนัก กก. × 30–35 มล. = ปริมาณน้ำต่อวัน)</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">หลีกเลี่ยงน้ำตาลเพิ่ม เครื่องดื่มหวาน และอาหารแปรรูป</span></label>
+  </div>
+
+  <h3 style="font-size:14px;font-weight:600;color:var(--muted);margin:1rem 0 .5rem">🏋️ การออกกำลังกาย</h3>
+  <div class="checklist master">
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">ออกกำลังกายตามตารางในส่วนที่ 05</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">Warm-up 5–10 นาทีก่อน และ Cool-down หลังออกกำลังกาย</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">ยืดกล้ามเนื้อ static stretch หลังออกกำลังกาย 10 นาที</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">บันทึกน้ำหนักที่ยก / ระยะเวลา เพื่อ Progressive Overload</span></label>
+  </div>
+
+  <h3 style="font-size:14px;font-weight:600;color:var(--muted);margin:1rem 0 .5rem">😴 การพักผ่อน & Recovery</h3>
+  <div class="checklist master">
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">นอนหลับ 7–9 ชั่วโมงทุกคืน</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">จัดการความเครียด (Cortisol สูงขัดขวางการสร้างกล้ามเนื้อ)</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">พักกล้ามเนื้อกลุ่มเดิมอย่างน้อย 48 ชั่วโมงก่อนออกซ้ำ</span></label>
+  </div>
+
+  <h3 style="font-size:14px;font-weight:600;color:var(--muted);margin:1rem 0 .5rem">📊 ติดตามผล</h3>
+  <div class="checklist master">
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">ชั่งน้ำหนักตอนเช้า (หลังตื่นนอน ก่อนกิน) สัปดาห์ละ 1 ครั้ง</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">ถ่ายรูป progress (ด้านหน้า ด้านข้าง) ทุก 2 สัปดาห์</span></label>
+    <label class="ci" onclick="togM(this)"><input type="checkbox"><span class="ci-text">คำนวณ TDEE ใหม่ทุก 4–6 สัปดาห์ (เมื่อน้ำหนักเปลี่ยน)</span></label>
+  </div>
+
+  <button class="reset-btn" onclick="resetMaster()">↺ รีเซ็ต checklist</button>
+</section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <strong>Fit &amp; Strong Guide</strong> — Free eBook<br>
+  ข้อมูลอ้างอิงจาก HDmall &amp; Mifflin-St Jeor Formula<br>
+  <span style="color:rgba(255,255,255,0.35);font-size:12px">ตัวเลขนี้เป็นการประมาณการ ควรปรึกษาแพทย์หรือนักโภชนาการสำหรับแผนเฉพาะบุคคล</span>
+</footer>
+
+<script>
+  let gender = 'f';
+
+  function scrollToId(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function setG(g) {
+    gender = g;
+    document.getElementById('btn-f').className = 'gen-btn' + (g === 'f' ? ' active-f' : '');
+    document.getElementById('btn-m').className = 'gen-btn' + (g === 'm' ? ' active-m' : '');
+  }
+
+  function tog(el) {
+    el.classList.toggle('done');
+    el.querySelector('input').checked = el.classList.contains('done');
+  }
+
+  function togM(el) {
+    el.classList.toggle('done');
+    el.querySelector('input').checked = el.classList.contains('done');
+    updateProg();
+  }
+
+  function updateProg() {
+    const all  = document.querySelectorAll('.master .ci');
+    const done = document.querySelectorAll('.master .ci.done');
+    const pct  = all.length ? Math.round(done.length / all.length * 100) : 0;
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('prog-pct').textContent  = pct + '%';
+    document.getElementById('prog-lbl').textContent  = 'ความก้าวหน้า (' + done.length + '/' + all.length + ')';
+  }
+
+  function resetMaster() {
+    document.querySelectorAll('.master .ci').forEach(el => {
+      el.classList.remove('done');
+      el.querySelector('input').checked = false;
+    });
+    updateProg();
+  }
+
+  function calc() {
+    const w   = parseFloat(document.getElementById('w').value);
+    const h   = parseFloat(document.getElementById('h').value);
+    const age = parseFloat(document.getElementById('a').value);
+    const act = parseFloat(document.getElementById('act').value);
+    const goal = document.getElementById('goal').value;
+
+    if (!w || !h || !age || isNaN(w) || isNaN(h) || isNaN(age)) {
+      alert('กรุณากรอกข้อมูลให้ครบ (น้ำหนัก ส่วนสูง อายุ)');
+      return;
+    }
+
+    const bmr  = gender === 'f' ? (10 * w + 6.25 * h - 5 * age - 161) : (10 * w + 6.25 * h - 5 * age + 5);
+    const tdee = bmr * act;
+    let target = tdee;
+    if (goal === 'lose') target = Math.max(tdee - 400, bmr);
+    if (goal === 'gain') target = tdee + 350;
+
+    const bmi   = w / ((h / 100) ** 2);
+    const bmiCat = bmi < 18.5 ? 'ต่ำกว่าเกณฑ์' : bmi < 23 ? 'ปกติ ✓' : bmi < 25 ? 'น้ำหนักเกิน' : 'อ้วน';
+
+    document.getElementById('r-bmr').textContent  = Math.round(bmr);
+    document.getElementById('r-tdee').textContent = Math.round(tdee);
+    document.getElementById('r-cal').textContent  = Math.round(target);
+    document.getElementById('r-bmi').textContent  = bmi.toFixed(1);
+    document.getElementById('r-bmi-lbl').textContent = bmiCat;
+
+    let pMin, pMid, pMax;
+    if (gender === 'f') {
+      if (goal === 'lose')     { pMin = 1.4; pMid = 1.6; pMax = 1.8; }
+      else if (goal === 'gain') { pMin = 1.6; pMid = 1.8; pMax = 2.0; }
+      else                      { pMin = 1.2; pMid = 1.5; pMax = 1.8; }
+    } else {
+      if (goal === 'lose')     { pMin = 1.6; pMid = 1.8; pMax = 2.0; }
+      else if (goal === 'gain') { pMin = 1.8; pMid = 2.0; pMax = 2.2; }
+      else                      { pMin = 1.4; pMid = 1.7; pMax = 2.0; }
+    }
+
+    const pL = Math.round(w * pMin);
+    const pM = Math.round(w * pMid);
+    const pH = Math.round(w * pMax);
+    const mx = pH + 10;
+
+    document.getElementById('prot-bars').innerHTML = `
+      <div class="pb-row"><div class="pb-label">ขั้นต่ำ</div><div class="pb-track"><div class="pb-fill" style="width:${Math.round(pL/mx*100)}%;background:#9FE1CB"></div></div><div class="pb-num">${pL} ก.</div></div>
+      <div class="pb-row"><div class="pb-label">แนะนำ</div><div class="pb-track"><div class="pb-fill" style="width:${Math.round(pM/mx*100)}%;background:var(--green)"></div></div><div class="pb-num">${pM} ก.</div></div>
+      <div class="pb-row"><div class="pb-label">สูงสุด</div><div class="pb-track"><div class="pb-fill" style="width:${Math.round(pH/mx*100)}%;background:var(--purple)"></div></div><div class="pb-num">${pH} ก.</div></div>
+    `;
+
+    const goalTh = goal === 'lose' ? 'ลดไขมัน / กระชับ' : goal === 'gain' ? 'สร้างกล้ามเนื้อ' : 'รักษาน้ำหนัก';
+    const meals  = Math.ceil(pM / 35);
+    document.getElementById('r-tip').innerHTML =
+      `💡 เป้าหมาย: <strong>${goalTh}</strong> | แนะนำโปรตีน <strong>${pM} ก./วัน</strong> (${pMid} ก./กก.) แบ่ง ${meals} มื้อ มื้อละ ~${Math.round(pM / meals)} ก.`;
+
+    const fatCal  = Math.round(target * 0.25);
+    const carbCal = Math.round(target - pM * 4 - fatCal);
+    document.getElementById('macro-grid').innerHTML = `
+      <div class="res-card"><div class="rl">คาร์บ</div><div class="rv" style="color:var(--blue)">${Math.round(carbCal/4)}</div><div class="ru">ก./วัน</div></div>
+      <div class="res-card"><div class="rl">โปรตีน</div><div class="rv" style="color:var(--green)">${pM}</div><div class="ru">ก./วัน</div></div>
+      <div class="res-card"><div class="rl">ไขมัน</div><div class="rv" style="color:var(--amber)">${Math.round(fatCal/9)}</div><div class="ru">ก./วัน</div></div>
+      <div class="res-card"><div class="rl">แคลอรี่เป้า</div><div class="rv" style="color:var(--purple)">${Math.round(target)}</div><div class="ru">kcal</div></div>
+    `;
+
+    document.getElementById('results').classList.add('show');
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  updateProg();
+</script>
+</body>
+</html>
